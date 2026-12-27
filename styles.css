@@ -7639,3 +7639,42 @@ p {
   }
 }
 
+
+/* Free Desk homepage feature */
+.free-desk-section { background: #eaf1ff; padding: 76px 0; scroll-margin-top: 100px; }
+.free-desk-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 54px; align-items: center; }
+.free-desk-kicker { display: block; color: #305bc2; font-weight: 800; letter-spacing: .1em; font-size: .8rem; margin-bottom: 14px; }
+.free-desk-section h2 { color: #101b31; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.12; margin: 0 0 18px; }
+.free-desk-section p { color: #37445a; line-height: 1.7; max-width: 630px; }
+.free-desk-button { display: inline-flex; margin-top: 18px; }
+.free-desk-section .free-desk-note { font-size: .9rem; margin-top: 14px; }
+.free-desk-summary { background: #111d35; color: white; border-radius: 18px; padding: 34px; box-shadow: 0 14px 35px rgba(17,29,53,.16); }
+.free-desk-summary span { display: block; color: #8eb3ff; font-size: .8rem; font-weight: 800; letter-spacing: .08em; margin: 0 0 8px; }
+.free-desk-summary strong { display: block; line-height: 1.5; font-size: 1.16rem; margin-bottom: 24px; }
+.free-desk-summary p { color: #c7d3e8; font-size: .85rem; margin: 0; }
+@media (max-width: 768px) { .free-desk-section { padding: 54px 0; } .free-desk-layout { grid-template-columns: 1fr; gap: 28px; } .free-desk-summary { padding: 26px; } }
+
+.hero-free-row { flex-basis: 100%; }
+
+/* Keep the expanded navigation readable on narrower tablets. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .header-inner { min-height: 64px; }
+  .mobile-menu-button { display: block; }
+  .main-nav {
+    position: absolute;
+    top: 64px;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 16px 5% 22px;
+    background: #07111f;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .main-nav.open { display: flex; }
+  .main-nav a { padding: 13px 0; }
+  .main-nav .button { margin-top: 8px; }
+  .site-logo { width: 132px; }
+}
