@@ -34,14 +34,15 @@
       status.textContent = `The latest update is dated ${values[0]}; today’s approved levels are not available yet.`;
       return;
     }
-    status.textContent = `Market date: ${values[0]} (New York time)`;
+    status.textContent = `Market date: ${values[0]}`;
     if (typeof data.snapshotId === 'string') content.dataset.snapshotId = data.snapshotId;
     add(content, 'h2', values[1]);
-    [['Buyers’ Line',2,3], ['The Pivot',4,5], ['Sellers’ Line',6,7]].forEach(([label, number, description]) => {
-      const section = add(content, 'section', '', 'level-block');
+    [['Buyers\u2019 Line',2,3,'buyers'], ['The Pivot',4,5,'pivot'], ['Sellers\u2019 Line',6,7,'sellers']].forEach(([label, number, description, color]) => {
+      const section = add(content, 'section', '', `level-block ${color}`);
       add(section, 'h3', `${label}: ${values[number]}`);
       add(section, 'p', values[description]);
     });
+    add(content, 'h3', 'A Note from Ike:', 'note-heading');
     add(content, 'p', values[8]);
     add(content, 'p', values[9]);
     try { const url = new URL(values[10]); if (url.protocol === 'https:') { const link=add(content,'a','Explore Ike’s Trades'); link.href=url.href; link.rel='noopener noreferrer'; } } catch (_) {}
