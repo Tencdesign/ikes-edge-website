@@ -3,6 +3,8 @@
 (function () {
   const status = document.getElementById('levels-status');
   const content = document.getElementById('levels-content');
+  const tradesLink = document.getElementById('trades-link');
+  const disclaimer = document.getElementById('levels-disclaimer');
   const todayInNewYork = () => {
     const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
     const date = Object.fromEntries(parts.map(part => [part.type, part.value]));
@@ -22,6 +24,9 @@
   }
   function display(data) {
     content.replaceChildren();
+    tradesLink.hidden = true;
+    tradesLink.removeAttribute('href');
+    disclaimer.textContent = '';
     delete content.dataset.snapshotId;
     const values = data && data.fields;
     if (!Array.isArray(values) || values.length !== 12 || values.some(v => typeof v !== 'string') || !validDate(values[0]) || [2,4,6].some(i => !/^\d+(?:\.\d+)?$/.test(values[i]) || Number(values[i]) <= 0)) {
@@ -45,12 +50,12 @@
     add(content, 'h3', 'A Note from Ike:', 'note-heading');
     add(content, 'p', values[8]);
     add(content, 'p', values[9]);
-    try { const url = new URL(values[10]); if (url.protocol === 'https:') { const link=add(content,'a','Explore Ike’s Trades'); link.href=url.href; link.rel='noopener noreferrer'; } } catch (_) {}
-    add(content, 'p', values[11]);
+    try { const url = new URL(values[10]); if (url.protocol === 'https:') { tradesLink.href = url.href; tradesLink.rel = 'noopener noreferrer'; tradesLink.hidden = false; } } catch (_) {}
+    disclaimer.textContent = values[11];
   }
   async function load() {
     try { const response = await fetch('./levels-data.json', {cache:'no-store'}); if (!response.ok) throw new Error('unavailable'); display(await response.json()); }
-    catch (_) { content.replaceChildren(); status.textContent = 'Today’s approved levels are not available yet. Please check back later.'; }
+    catch (_) { content.replaceChildren(); tradesLink.hidden = true; tradesLink.removeAttribute('href'); disclaimer.textContent = ''; delete content.dataset.snapshotId; status.textContent = 'Today’s approved levels are not available yet. Please check back later.'; }
   }
   load();
   // Recheck the market date even if a visitor keeps the page open overnight.
